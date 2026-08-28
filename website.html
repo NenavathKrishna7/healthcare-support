@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CareConnect - Healthcare Support</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f2f7fb;
+    color: #333;
+}
+
+header {
+    background: #1677ff;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 35px;
+}
+
+header p {
+    margin-top: 8px;
+}
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+h2 {
+    color: #1677ff;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+button {
+    background: #1677ff;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #0d5fc5;
+}
+
+#successMessage {
+    color: green;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.chat-box {
+    height: 250px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    background: #fafafa;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.bot-message {
+    background: #e8f2ff;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+}
+
+.user-message {
+    background: #e8ffe9;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    text-align: right;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.chat-input input {
+    flex: 1;
+}
+
+.chat-input button {
+    margin: 0;
+}
+
+.warning {
+    font-size: 13px;
+    color: #777;
+    margin-top: 15px;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 95%;
+    }
+
+    .chat-input {
+        flex-direction: column;
+    }
+
+    .chat-input button {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header>
+
+    <h1>🏥 CareConnect</h1>
+
+    <p>
+        Patient & Volunteer Healthcare Support Portal
+    </p>
+
+</header>
+
+
+<div class="container">
+
+<div class="card">
+
+<h2>Healthcare Support Form</h2>
+
+<p>
+Please enter your details and tell us how we can help.
+</p>
+
+<form id="supportForm">
+
+<label>Full Name</label>
+
+<input
+type="text"
+id="name"
+placeholder="Enter your full name"
+required>
+
+
+<label>Email Address</label>
+
+<input
+type="email"
+id="email"
+placeholder="Enter your email"
+required>
+
+
+<label>Phone Number</label>
+
+<input
+type="tel"
+id="phone"
+placeholder="Enter phone number"
+required>
+
+
+<label>Register As</label>
+
+<select id="role" required>
+
+<option value="">
+Select your role
+</option>
+
+<option value="Patient">
+Patient
+</option>
+
+<option value="Volunteer">
+Volunteer
+</option>
+
+<option value="Caregiver">
+Caregiver
+</option>
+
+</select>
+
+
+<label>Support Required</label>
+
+<select id="supportType">
+
+<option>
+General Healthcare Guidance
+</option>
+
+<option>
+Appointment Assistance
+</option>
+
+<option>
+Medicine Support
+</option>
+
+<option>
+Volunteer Support
+</option>
+
+<option>
+Emergency Information
+</option>
+
+</select>
+
+
+<label>Your Message</label>
+
+<textarea
+id="message"
+placeholder="Describe how we can help you...">
+</textarea>
+
+
+<button type="submit">
+Submit Request
+</button>
+
+
+<p id="successMessage"></p>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h2>🤖 Healthcare FAQ Assistant</h2>
+
+<p>
+Ask our assistant a general healthcare support question.
+</p>
+
+
+<div
+class="chat-box"
+id="chatBox">
+
+<div class="bot-message">
+
+<strong>Assistant:</strong>
+
+Hello! 👋 How can I help you today?
+
+<br><br>
+
+You can ask me about:
+
+<br>
+
+• Appointments<br>
+• Registration<br>
+• Volunteers<br>
+• Medicine support<br>
+• Emergency information
+
+</div>
+
+</div>
+
+
+<div class="chat-input">
+
+<input
+type="text"
+id="chatInput"
+placeholder="Type your question..."
+onkeypress="handleEnter(event)"
+>
+
+<button onclick="sendMessage()">
+Send
+</button>
+
+</div>
+
+
+<p class="warning">
+
+</p>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>
+© 2026 CareConnect Healthcare Support
+</p>
+
+<p>
+Mini Healthcare Support Web Application
+</p>
+
+</footer>
+
+
+
+<script>
+
+document
+.getElementById("supportForm")
+.addEventListener(
+"submit",
+function(event) {
+
+event.preventDefault();
+
+
+const name =
+document.getElementById("name").value;
+
+
+const role =
+document.getElementById("role").value;
+
+
+const support =
+document.getElementById("supportType").value;
+
+
+const successMessage =
+document.getElementById("successMessage");
+
+
+successMessage.innerHTML =
+
+"✅ Thank you <b>" +
+name +
+"</b>! Your " +
+role +
+" request for <b>" +
+support +
+"</b> has been submitted successfully. " +
+"Our support team will contact you soon.";
+
+
+this.reset();
+
+});
+
+
+function sendMessage() {
+
+
+const input =
+document.getElementById("chatInput");
+
+
+const chatBox =
+document.getElementById("chatBox");
+
+
+const question =
+input.value.trim();
+
+
+if(question === "") {
+
+return;
+
+}
+
+const userMessage =
+document.createElement("div");
+
+
+userMessage.className =
+"user-message";
+
+
+userMessage.innerHTML =
+"<strong>You:</strong> " +
+question;
+
+
+chatBox.appendChild(userMessage);
+
+const text =
+question.toLowerCase();
+
+
+let answer = "";
+
+if(
+text.includes("appointment")
+){
+
+answer =
+"You can request appointment assistance by selecting 'Appointment Assistance' in the support form above.";
+
+}
+
+else if(
+text.includes("volunteer")
+){
+
+answer =
+"To become a volunteer, select 'Volunteer' in the Register As section and submit your details.";
+
+}
+
+else if(
+text.includes("register") ||
+text.includes("registration")
+){
+
+answer =
+"Complete the Healthcare Support Form with your name, email, phone number and role, then click Submit Request.";
+
+}
+
+else if(
+text.includes("medicine") ||
+text.includes("medication")
+){
+
+answer =
+"For medicine or prescription-related advice, please contact a qualified doctor or pharmacist.";
+
+}
+
+else if(
+text.includes("emergency")
+){
+
+answer =
+"If this is a medical emergency, contact your local emergency medical service or go to the nearest emergency department immediately.";
+
+}
+
+else if(
+text.includes("contact")
+){
+
+answer =
+"Please submit the support form and our healthcare support team can contact you.";
+
+}
+
+else if(
+text.includes("hello") ||
+text.includes("hi")
+){
+
+answer =
+"Hello! 👋 I am the CareConnect assistant. How can I help you?";
+
+}
+
+else if(
+text.includes("thank")
+){
+
+answer =
+"You're welcome! 😊 I'm happy to help.";
+
+}
+
+else {
+
+answer =
+"I can help with appointments, registration, volunteering, medicine support and general healthcare support information.";
+
+}
+
+const botMessage =
+document.createElement("div");
+
+
+botMessage.className =
+"bot-message";
+
+
+botMessage.innerHTML =
+"<strong>Assistant:</strong> " +
+answer;
+
+
+chatBox.appendChild(botMessage);
+
+input.value = "";
+
+chatBox.scrollTop =
+chatBox.scrollHeight;
+
+}
+
+
+function handleEnter(event) {
+
+if(event.key === "Enter") {
+
+sendMessage();
+
+}
+
+}
+
+</script>
+
+
+</body>
+</html>
